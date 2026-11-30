@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODE / MEMORY</title>
+<style>
+:root{--white:rgba(235,235,235,.7);--dim:rgba(220,220,220,.18)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#000;overflow:hidden}
+body{font-family:Consolas,'Courier New',monospace;color:#fff}
+.stage{position:fixed;inset:0;background:#000;display:grid;place-items:center;isolation:isolate}
+/* The artwork is never cropped: it is always fully visible and centered. */
+.art{position:absolute;z-index:2;width:100vw;height:100vh;object-fit:contain;object-position:center;display:block;animation:float 18s ease-in-out infinite;filter:contrast(1.12) brightness(1.07);}
+.code-field{position:absolute;inset:-10%;z-index:1;overflow:hidden;opacity:.65;pointer-events:none}
+.stream{position:absolute;white-space:pre;line-height:1.65;font-size:clamp(12px,1.15vw,17px);color:var(--dim);text-shadow:0 0 8px rgba(255,255,255,.1);animation:drift linear infinite;will-change:transform}
+.stream:nth-child(1){left:2%;top:-40%;animation-duration:24s}
+.stream:nth-child(2){left:16%;top:-80%;animation-duration:33s;animation-delay:-11s;opacity:.6}
+.stream:nth-child(3){right:8%;top:-60%;animation-duration:27s;animation-delay:-5s}
+.stream:nth-child(4){right:1%;top:-110%;animation-duration:38s;animation-delay:-19s;opacity:.45}
+.stream:nth-child(5){left:70%;top:-100%;animation-duration:31s;animation-delay:-8s;opacity:.55}
+.stream:nth-child(6){left:38%;top:-120%;animation-duration:35s;animation-delay:-15s;opacity:.3}
+.vignette{position:absolute;z-index:3;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);}
+.scanline{position:absolute;z-index:4;pointer-events:none;left:0;right:0;height:1px;top:-5%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);box-shadow:0 0 18px 3px rgba(255,255,255,.06);animation:scan 12s linear infinite}
+.glint{position:absolute;z-index:4;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.018) 50%,transparent 62%);background-size:220% 100%;animation:glint 11s ease-in-out infinite}
+.corner{position:absolute;z-index:5;left:22px;top:18px;font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.28);user-select:none}
+@keyframes float{0%,100%{transform:scale(1)}50%{transform:scale(1.012)}}
+@keyframes drift{from{transform:translateY(-10vh)}to{transform:translateY(130vh)}}
+@keyframes scan{to{top:110%}}
+@keyframes glint{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@media(max-width:700px){.art{width:100vw;height:100vh}.stream{font-size:11px}.corner{left:12px;top:12px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.art,.stream,.scanline,.glint{animation:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="code-field" aria-hidden="true">
+    <div class="stream">01010101  const dream = true;\nwhile (mind) {\n  create();\n  imagine();\n  repeat();\n}\n&gt;&gt; INIT / MEMORY\nfunction light(){ return hope; }\n01010101  00110011</div>
+    <div class="stream">{ code }  &lt;/&gt;  =&gt;  0xFF\nconst future = new Promise();\n// keep making things\n01001001 01001000\nif (signal) { connect(); }\n&gt;&gt; RENDERING...\n01010101 01010110</div>
+    <div class="stream">console.log('still here');\nlet curiosity = Infinity;\nwhile (curiosity) learn();\n{ } [ ] &lt; &gt; / /\n01001010 10101010\nreturn possibility;\n// breathe / build / become</div>
+    <div class="stream">01010100 01010010 01000001\nconst stars = 'far away';\n&gt; compiling imagination\nfunction begin(){\n  return somethingNew;\n}\n0 1 0 1 0 1 0 1</div>
+    <div class="stream">&lt;canvas&gt; pixels &lt;/canvas&gt;\n// an unfinished universe\n00110100 00110101\nconst art = human + machine;\n&gt;&gt; PROCESS / REFLECT\nvoid main() { create(); }\n01011010 01010101</div>
+    <div class="stream">/ / / / / / / / / / /\nfunction makeItMatter(){\n  return kindness;\n}\n01010101 01010101 01010101\n&gt; soft signal detected\nconst memory = forever;</div>
+  </div>
+  <img class="art" src="portrait.png" alt="Full code portrait artwork">
+  <div class="vignette"></div><div class="scanline"></div><div class="glint"></div>
+  <div class="corner">CODE / MEMORY&nbsp;&nbsp; • &nbsp;&nbsp;LIVE</div>
+</div>
+</body>
+</html>
